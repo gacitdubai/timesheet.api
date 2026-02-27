@@ -7,11 +7,13 @@ namespace timesheet.data.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.Sql(@"
-                INSERT INTO Tasks Values('Sick Leave', 'Apply this task on sick leave.')
-                INSERT INTO Tasks Values('Scrum Ceremonies', 'Scrum meetings, standup, sprint plannig, grooming etc.')
-                INSERT INTO Tasks Values('Internal Meeting', 'Meetings Meetings.')
-                INSERT INTO Tasks Values('Development', 'Development tasks, features, change requets.')
-                INSERT INTO Tasks Values('Bug Fixes', 'You know what it means.')
+              INSERT INTO Tasks (Name, Description,IsActive,CreatedDate)
+VALUES 
+('Sick Leave', 'Apply this task on sick leave.',1, GETUTCDATE()),
+('Scrum Ceremonies', 'Scrum meetings, standup, sprint planning, grooming etc.',1, GETUTCDATE()),
+('Internal Meeting', 'Meetings Meetings.',1, GETUTCDATE()),
+('Development', 'Development tasks, features, change requests.',1, GETUTCDATE()),
+('Bug Fixes', 'You know what it means.',1, GETUTCDATE())
                   GO  ");
 
         }
